@@ -1,0 +1,12 @@
+const { Sequelize } = require('sequelize');
+require('dotenv').config();
+
+const sequelize = new Sequelize(process.env.DATABASE_URL, {
+  dialect: 'postgres',
+  protocol: 'postgres',
+  dialectOptions: {
+    ssl: { rejectUnauthorized: false } // required if Render requires SSL
+  }
+});
+
+module.exports = sequelize;
